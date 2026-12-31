@@ -1,0 +1,274 @@
+/* Disha Hall — warm minimal design tokens */
+:root {
+  --primary: #059669;
+  --primary-hover: #047857;
+  --accent: #ea580c;
+  --bg: #fbfaf5;
+  --surface: #ffffff;
+  --text: #1f2933;
+  --muted: #6b7280;
+  --border: #e7e5e4;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --radius: 12px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--text);
+  text-decoration: none;
+  margin-right: auto;
+}
+
+.site-nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.nav-link {
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius);
+  color: var(--text);
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 0.95rem;
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.nav-link:hover {
+  background: #e7e5e4;
+  text-decoration: none;
+}
+
+.page {
+  padding: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h1, h2 {
+  margin: 0 0 0.5rem;
+  line-height: 1.3;
+}
+
+h2 {
+  font-size: 1.1rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+@media (min-width: 480px) {
+  .toolbar {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+}
+
+.ctrl {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0;
+}
+@media (min-width: 480px) {
+  .ctrl {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+select,
+input[type="date"] {
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 1rem;
+  min-height: 44px;
+  min-width: 44px;
+  width: min(100%, 260px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  min-height: 44px;
+  min-width: 44px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn:hover {
+  background: #f3f2ec;
+  text-decoration: none;
+}
+.btn-ghost {
+  background: transparent;
+  border-color: var(--border);
+}
+
+.note {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* ---------- court grid (2x3 default) ---------- */
+.courts-wrap.placement-2x3 {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 480px) {
+  .courts-wrap.placement-2x3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 900px) {
+  .courts-wrap.placement-2x3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* ---------- random scatter layout ---------- */
+.courts-wrap.placement-random {
+  position: relative;
+  min-height: 720px;
+}
+.courts-wrap.placement-random .court-card {
+  position: absolute;
+  width: 160px;
+}
+@media (max-width: 480px) {
+  .courts-wrap.placement-random {
+    min-height: auto;
+  }
+  .courts-wrap.placement-random .court-card {
+    position: static;
+    width: auto;
+  }
+}
+
+/* ---------- court cards ---------- */
+.court-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 260px;
+  box-shadow: var(--shadow);
+}
+
+.court-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 0.25rem;
+}
+
+.slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+}
+
+.slot-chip {
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.9rem;
+  min-height: 44px;
+  min-width: 44px;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+}
+.slot-chip:hover {
+  border-color: var(--primary);
+  background: #ecfdf5;
+}
+
+.slot-booked {
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #f3f2ec;
+  color: var(--muted);
+  font-size: 0.9rem;
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-block;
+  text-align: center;
+}
+
+.fully-booked {
+  margin-top: auto;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.empty {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
