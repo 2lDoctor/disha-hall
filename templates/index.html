@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Courts &middot; Disha Hall{% endblock %}
+
+{% block content %}
+<section class="toolbar">
+  <form class="ctrl" method="get" action="/">
+    <label for="placement">Placement</label>
+    <select id="placement" name="placement">
+      <option value="2x3" {% if placement_mode == "2x3" %}selected{% endif %}>
+        2 rows &times; 3 columns (grid)
+      </option>
+      <option value="random" {% if placement_mode == "random" %}selected{% endif %}>
+        Random scatter
+      </option>
+    </select>
+    <button class="btn" type="submit">Apply</button>
+  </form>
+
+  <form class="ctrl" method="get" action="/">
+    <label for="date">Date</label>
+    <input id="date" name="date" type="date" value="{{ selected_date }}">
+    <button class="btn" type="submit">Go</button>
+    <a href="/?date={{ today }}" class="btn btn-ghost">Today</a>
+  </form>
+</section>
+
+<p class="note">
+  Placement mode: <strong>{{ placement_label }}</strong> &middot;
+  availability for <strong>{{ selected_date }}</strong>
+</p>
+
+<section class="courts-wrap placement-{{ placement_mode }}">
+  {% for court in courts %}
+  <article class="court-card{% if placement_mode == "random" %} random-card{% endif %}"
+           {% if placement_mode == "random" %}style="left: {{ positions[court.id].left }}; top: {{ positions[court.id].top }};"{% endif %}>
+    <h2 class="court-name">{{ court.name }}</h2>
+    <div class="slots">
+      {% for slot in availability[court.id] %}
+        <button class="slot-chip slot-available" type="button">{{ slot }}</button>
+      {% else %}
+        <p class="fully-booked">Fully booked on {{ selected_date }}</p>
+      {% endfor %}
+    </div>
+  </article>
+  {% else %}
+  <p class="empty">No active courts.</p>
+  {% endfor %}
+</section>
+{% endblock %}
